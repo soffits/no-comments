@@ -1,0 +1,8 @@
+id: html-comment
+language: html
+severity: error
+message: 'code comment: start it with "why:" only if the markup cannot say it'
+rule:
+  kind: comment
+  not:
+    regex: '^<!--\s*(why:|!|\[if|<!\[endif|prettier-ignore|svelte-ignore|markdownlint|htmlhint|SPDX-|Copyright\b)'

@@ -1,0 +1,12 @@
+id: html-comment
+valid:
+  - |
+    <!-- svelte-ignore a11y_autofocus -->
+    <input autofocus>
+  - |
+    <!-- prettier-ignore -->
+    <p>x</p>
+invalid:
+  - |
+    <!-- header -->
+    <p>x</p>

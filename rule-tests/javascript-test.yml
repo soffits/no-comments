@@ -1,0 +1,30 @@
+id: javascript-comment
+valid:
+  - |
+    /** The range a value may lie in. */
+    const range = 1
+  - |
+    /** @type {import('vite').UserConfig} */
+    const config = {}
+  - |
+    // @ts-expect-error missing types
+    import x from 'y'
+  - |
+    /// <reference types="vite/client" />
+    const a = /* @__PURE__ */ make()
+  - |
+    /*! licence */
+    // eslint-disable-next-line no-console
+    console.log('// not a comment', /x\/\/y/)
+  - |
+    // why: Safari drops the event when the listener is passive
+    start()
+invalid:
+  - |
+    // set up the server
+    start()
+  - |
+    start() // now
+  - |
+    /* block note */
+    start()

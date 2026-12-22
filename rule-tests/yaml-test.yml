@@ -1,0 +1,10 @@
+id: yaml-comment
+valid:
+  - |
+    # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+    uses: actions/checkout@abc # v7.0.1
+    name: "# not a comment"
+invalid:
+  - |
+    # this job deploys
+    name: x

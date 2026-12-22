@@ -1,0 +1,11 @@
+id: yaml-comment
+language: yaml
+severity: error
+message: 'code comment: say it with a step or key name; start it with "why:" only if the file cannot say it'
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^#\s*(why:|yaml-language-server:|renovate:|zizmor:|SPDX-|Copyright\b)'
+      - regex: '^# v?\d+(\.\d+)*$'
+      - regex: 'gitleaks:allow'

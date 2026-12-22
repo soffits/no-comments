@@ -1,0 +1,14 @@
+id: css-comment
+valid:
+  - |
+    /*! licence */
+    a { color: red; }
+  - |
+    /* stylelint-disable-next-line */
+    a { color: red; }
+invalid:
+  - |
+    /* header */
+    a { color: red; }
+  - |
+    a { color: red; /* brand */ }

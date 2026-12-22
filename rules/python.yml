@@ -1,0 +1,17 @@
+id: python-comment
+language: python
+severity: error
+message: 'code comment: say it with a name, a type, a test or a docstring; start it with "why:" only if the code cannot say it'
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^#!'
+      - regex: '^#\s*why:'
+      - regex: '^#\s*(noqa\b|type:|pyright:|pylint:|mypy:|ruff:|fmt:|isort:|yapf:|nosec\b|pragma:|-\*-|coding[:=]|SPDX-|Copyright\b)'
+      - regex: 'gitleaks:allow'
+      - regex: '^# ///'
+      - follows:
+          regex: '^# /// '
+          stopBy:
+            regex: '^# ///$'

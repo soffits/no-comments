@@ -1,0 +1,12 @@
+id: javascript-comment
+language: javascript
+severity: error
+message: 'code comment: say it with a name, a type, a test or a /** doc comment */; start it with "why:" only if the code cannot say it'
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^/\*[*!]'
+      - regex: '^(//|/\*)[\s*]*(why:|@ts-|@license|@preserve|SPDX-|Copyright\b|eslint|global\s|biome-ignore|prettier-ignore|oxlint-|@vite|@vitest-environment|@jest-environment|webpack[A-Z]|c8 ignore|v8 ignore|istanbul ignore|[#@]__PURE__|[#@] source)'
+      - regex: '^///\s*<(reference|amd)'
+      - regex: 'gitleaks:allow'

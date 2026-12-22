@@ -1,0 +1,41 @@
+id: python-comment
+valid:
+  - |
+    #!/usr/bin/env python3
+    """Docstring stays."""
+    import os  # noqa: F401
+    x = "# inside a string"
+  - |
+    # /// script
+    # requires-python = ">=3.11"
+    # dependencies = [
+    #   "httpx",
+    # ]
+    # ///
+    import httpx
+  - |
+    #!/usr/bin/env -S uv run --script
+    # /// script
+    # ///
+  - |
+    # why: the kernel reports 0 while the job is still writing
+    n = 1
+  - |
+    # SPDX-License-Identifier: MIT
+    KEY = "x"  # gitleaks:allow
+    y = []  # type: ignore[assignment]
+invalid:
+  - |
+    # explains the next line
+    x = 1
+  - |
+    x = 1  # trailing note
+  - |
+    # /// script
+    # ///
+    # after the block is closed
+    x = 1
+  - |
+    def f():
+        # TODO: later
+        return 1

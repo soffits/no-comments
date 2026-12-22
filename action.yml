@@ -1,0 +1,9 @@
+name: no-comments
+description: Fail on code comments, keeping docstrings, doc comments, tool directives and licence headers
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        AST_GREP: pipx run --spec ast-grep-cli~=0.51 ast-grep
+      run: python3 "$GITHUB_ACTION_PATH/check.py"
